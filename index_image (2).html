@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIZZATION | Official Site</title>
+  <meta name="description" content="FIZZATION — Gaming • Streams • Highlights. Subscribe on YouTube and join the community." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <!-- Open Graph / Twitter for rich previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FIZZATION | Gaming Channel" />
+  <meta property="og:description" content="Latest gaming videos, streams, shorts & highlights." />
+  <meta property="og:image" content="YOUR_HERO_IMAGE_URL" />
+  <meta property="og:url" content="https://your-domain.example/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FIZZATION | Gaming Channel" />
+  <meta name="twitter:description" content="Latest gaming videos, streams, shorts & highlights." />
+  <meta name="twitter:image" content="YOUR_HERO_IMAGE_URL" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <style>
+    :root {
+      --bg:#0d0d0d; --accent:#ff4c4c; --accent2:#e63b3b; --text:#f1f1f1; --muted:#a9a9a9;
+    }
+    *{box-sizing:border-box}
+    html, body { height:100%; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    .wrap { min-height:100%; display:grid; place-items:center; padding:24px; }
+    .card { width:min(100%, 980px); background:#111; border-radius:18px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35); border:1px solid #1e1e1e; }
+    .hero { position:relative; aspect-ratio:16/9; background:#000; display:flex; align-items:center; justify-content:center; }
+    .hero img { width:100%; height:100%; object-fit:cover; display:block; }
+    .brand { position:absolute; inset:auto 16px 16px 16px; display:flex; align-items:center; gap:12px; background:rgba(0,0,0,.45); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:10px 14px; }
+    .brand h1 { margin:0; font-size:1.25rem; letter-spacing:.5px; color:#fff; }
+    .brand small { color:var(--muted); }
+    .body { padding:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; flex-direction:column; }
+    .btn { appearance:none; border:none; cursor:pointer; text-decoration:none; color:#fff; background:#1b1b1b; border:1px solid #262626; padding:12px 16px; border-radius:999px; font-weight:700; transition:transform .05s ease, background .2s ease, border .2s ease; }
+    .btn:hover { background:#232323; border-color:#333; }
+    .btn:active { transform:translateY(1px) }
+    .btn.primary { background:var(--accent); border-color:transparent; }
+    .btn.primary:hover { background:var(--accent2); }
+    .links { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+    .note { color:var(--muted); font-size:.9rem; text-align:center; margin-top:12px; }
+    .countdown { font-weight:bold; color:var(--accent); }
+    /* Mobile tweaks */
+    @media (max-width:520px){ .brand { inset:auto 10px 10px 10px } .brand h1{font-size:1.05rem} }
+  </style>
+  <script>
+    let countdown = 3;
+    function updateCountdown(){
+      document.getElementById('countdown').textContent = countdown;
+    }
+    const timer = setInterval(() => {
+      countdown--;
+      updateCountdown();
+      if(countdown <= 0){
+        clearInterval(timer);
+        window.location.href = "/site.html";
+      }
+    }, 1000);
+    window.onload = updateCountdown;
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="hero">
+        <!-- Replace with your banner/hero image URL -->
+        <img src="YOUR_HERO_IMAGE_URL" alt="FIZZATION Gaming Banner" loading="eager" fetchpriority="high" />
+        <div class="brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 2h4l1 2h3a2 2 0 0 1 2 2v6a8 8 0 1 1-16 0V6a2 2 0 0 1 2-2h3l1-2Z" stroke="#ff4c4c" stroke-width="1.6"/><path d="M9 11l6 3-6 3v-6Z" fill="#fff"/></svg>
+          <div>
+            <h1>FIZZATION</h1>
+            <small>Gaming • Streams • Highlights</small>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="links">
+          <!-- Subscribe button goes to your YouTube channel (auto pop sub confirm) -->
+          <a class="btn primary" href="https://www.youtube.com/@YourChannel?sub_confirmation=1" target="_blank" rel="noopener">🎮 Subscribe on YouTube</a>
+          <!-- Link to your full site (the API-powered one) -->
+          <a class="btn" href="/site.html" rel="noopener">Enter Full Website ▶</a>
+          <!-- Optional socials (replace URLs) -->
+          <a class="btn" href="https://www.youtube.com/@YourChannel" target="_blank" rel="noopener">Channel Home</a>
+        </div>
+        <p class="note">Redirecting to the full site in <span id="countdown" class="countdown">3</span> seconds...</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
